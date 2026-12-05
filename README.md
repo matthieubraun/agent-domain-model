@@ -1,24 +1,85 @@
 # agent-domain-model
 
-A small, working **domain model for AI coding agents**: one versioned source of truth for the
-facts, rules and actions of the systems an agent works on, checked by code and wired into the
-agent's hooks.
+**One source of truth for an AI coding agent: the facts, rules and actions of the systems it works
+on, in versioned YAML, checked by code, and enforced before the agent acts.**
 
-- **An ontology** (a subset of [LinkML](https://linkml.io) in YAML): the kinds of things.
-- **A catalog**: the real things, validated against the ontology.
-- **Rules** with how each one holds (🔒 locked, ⚙️ checked, 📐 schema, 📝 written) and checks in Python.
-- **Actions** with who runs them (agent, human, system), their preconditions and their **gates**:
-  the shell commands that perform them, which the agent's hook stops when the model says no.
-- **Obligations**: when a human must act (reinstall a root copy, choose a password), the agent is
-  made to tell them, once, with the exact command.
-- **Generated guides**: the parts of `AGENTS.md` / `CLAUDE.md` that list facts are written by the
-  model and checked, so they can't drift.
+## The problem
+
+An agent that works on real systems (servers, apps, data) gets its knowledge from instruction
+files: `CLAUDE.md`, `AGENTS.md`, skills. That works at first, then it decays:
+
+- **Copies drift.** A rule that matters gets written in every file where it might be needed. In the
+  setup this comes from, one rule existed in five places, the list of apps in three, and one copy
+  was already wrong.
+- **Nothing checks.** A sentence is a wish. At the first audit, 31 of 50 rules were only written
+  down: nothing would catch a slip, by the agent or by the person.
+- **Facts, rules and procedures are mixed.** "Notes runs on 8101", "ports are in 8100–8199" and
+  "restart it with this command" sit side by side in prose. When a fact changes, every sentence
+  that mentions it must be found by hand.
+- **The agent can't ask a precise question.** "Which rules apply here?", "May I deploy now?", "Is
+  anything waiting for the human?" are answered by reading and guessing.
+
+## What exists, and where it stops
+
+![Where each way of steering an agent sits](docs/course/figures/landscape.svg)
+
+- **Instruction files** ([AGENTS.md](https://agents.md), `CLAUDE.md`): great for how to work.
+  Weak for facts that change and rules that must hold: it's all prose, and nothing enforces it.
+- **Skills**: procedures loaded on demand. Still prose, and their copies drift too.
+- **MCP servers** ([Model Context Protocol](https://modelcontextprotocol.io)): typed tools shared
+  by several clients. A transport, though: it doesn't say what is true or allowed.
+- **Retrieval (RAG)**: finds passages, not answers. "Is port 8104 free?" needs a fact.
+- **Hooks alone**: they can block a command, but each one hard-codes its own rules.
+- **Policy engines** ([OPA](https://www.openpolicyagent.org), [Cedar](https://www.cedarpolicy.com)):
+  sound allow/deny decisions, but they don't hold the domain's facts or explain them to an agent.
+- **Formal ontologies** ([OWL](https://www.w3.org/OWL/), [RDF](https://www.w3.org/RDF/),
+  [SHACL](https://www.w3.org/TR/shacl/)): rich and standard, but heavy, and not built for agents.
+- **Service catalogs** ([Backstage](https://backstage.io/docs/features/software-catalog/)):
+  describe what exists, but enforce nothing.
+
+## The approach
+
+A small **domain model** sits under all of these:
 
 ![Architecture](docs/course/figures/layers.svg)
 
-**New to the idea? Read [the course](docs/course/README.md) first** (seven short chapters: why, the
-concepts, the architecture, enforcement, comparison with Markdown / skills / MCP / OPA / OWL, a
-recipe, the limits).
+1. **An ontology** says what kinds of things exist (apps, accounts, data, secrets, rules,
+   actions), in a subset of [LinkML](https://linkml.io).
+2. **A catalog** lists the real things, validated against it. Secrets appear only as references.
+3. **Rules** say how they hold: 🔒 locked by the system, ⚙️ checked by code, 📐 by the schema, or
+   📝 only written (a known risk, listed as such).
+4. **Actions** say who runs them (agent, human, system) and their preconditions. Their **gates**
+   are the shell commands that perform them. The agent's hook asks the model before running one,
+   and nothing gets created before its entry exists.
+5. **Obligations.** When a human must act (reinstall a root copy, choose a password), the agent is
+   made to tell them, once, with the exact command.
+6. **Projections.** The parts of the guides that list facts are generated and checked, so they
+   can't drift. Guides cite rules by code (R12) instead of restating them.
+
+Everything goes through one command, `domain`, used by the agent, the hooks, CI and any dashboard.
+It's about 2,000 lines of Python with two dependencies (PyYAML and jsonschema), and nothing runs
+in the background.
+
+**New to the idea? [The course](docs/course/README.md)** explains it in seven short chapters, with
+the case study it comes from.
+
+## Built on, and inspired by
+
+- **[LinkML](https://linkml.io)**: the schema language (a subset), and
+  **[JSON Schema](https://json-schema.org)** with
+  [python-jsonschema](https://python-jsonschema.readthedocs.io) to validate the catalog.
+- **[Palantir's Ontology](https://www.palantir.com/docs/foundry/ontology/overview/)**: objects,
+  links *and actions* in one model that people and programs act through.
+- **XACML, OPA, Cedar**: one decision point (`domain can`), several enforcement points (hooks,
+  scripts, CI).
+- **[Kubernetes admission controllers](https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/)**
+  and **infrastructure as code**: check before a change, declare before creating.
+- **Domain-driven design**: a [ubiquitous language](https://martinfowler.com/bliki/UbiquitousLanguage.html)
+  shared by people and code.
+- **[Docs as code](https://www.writethedocs.org/guide/docs-as-code/)**: documentation generated
+  from the source and checked in CI.
+- **[Claude Code](https://code.claude.com/docs/en/overview)**: [hooks](https://code.claude.com/docs/en/hooks),
+  [skills](https://code.claude.com/docs/en/skills) and memory files, where the model plugs in.
 
 ## Try it
 
@@ -84,4 +145,4 @@ only knows what is declared, costs upkeep, and its always-loaded rule index cost
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+MIT © Matthieu Braun, see [LICENSE](LICENSE).
