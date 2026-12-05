@@ -1,0 +1,4 @@
+#!/bin/sh
+# Stop: when the model requires an action of a human they have not been told about, the agent tells
+# them before ending its turn, once. Never blocks twice in a row (stop_hook_active).
+"$(dirname "$(readlink -f "$0")")/../bin/domain" hook stop 2>/dev/null || true

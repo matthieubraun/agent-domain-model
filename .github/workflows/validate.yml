@@ -1,0 +1,27 @@
+# The domain model on every push: the catalog (offline: GitHub sees this repo, not the server) and
+# the tests. It runs on GitHub, after the push: it never delays a deploy on the server.
+name: Domain model
+on:
+  push:
+    branches: [main]
+  pull_request:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Catalogue
+        run: python domain/validate.py
+      - name: Tests
+        run: python -m unittest discover -s domain/tests

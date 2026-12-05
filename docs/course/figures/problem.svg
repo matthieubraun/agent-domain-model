@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 352" width="360" height="352" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-label="One rule copied into five files, against one rule cited by five files">
+<title>One rule copied into five files, against one rule cited by five files</title>
+<style>
+.bg{fill:#f7f5f0}.ink{fill:#24211c}.mute{fill:#6b655a}.line{stroke:#8f887a;fill:none}
+.card{fill:#fff;stroke:#ddd7ca}.grid{stroke:#e4dfd4}
+.f-model{fill:#d6efe9}.s-model{stroke:#2a8c7a}.t-model{fill:#1d6b5d}
+.f-read{fill:#dfe8f8}.s-read{stroke:#3d68b8}.t-read{fill:#2c55a0}
+.f-human{fill:#f9e9cd}.s-human{stroke:#c07a10}.t-human{fill:#8e5600}
+.f-bad{fill:#f8dddd}.s-bad{stroke:#c04848}.t-bad{fill:#a33030}
+.f-prose{fill:#ebe8e1}.s-prose{stroke:#9b9486}.t-prose{fill:#5a5449}
+.f-dark{fill:#2f2a23}.t-onDark{fill:#f7f2e8}
+@media (prefers-color-scheme: dark){
+.bg{fill:#221f1a}.ink{fill:#f1ede4}.mute{fill:#b3ab9c}.line{stroke:#8f887a}
+.card{fill:#2d2922;stroke:#463f35}.grid{stroke:#3a342c}
+.f-model{fill:#1d3a34}.t-model{fill:#8fd8c6}.f-read{fill:#22304b}.t-read{fill:#a7c2f2}
+.f-human{fill:#46361a}.t-human{fill:#f2c47e}.f-bad{fill:#472424}.t-bad{fill:#f2a3a3}
+.f-prose{fill:#36312a}.t-prose{fill:#cfc7b8}.f-dark{fill:#f1ede4}.t-onDark{fill:#24211c}
+}
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mute"/></marker></defs>
+<rect width="360" height="352" rx="14" class="bg"/>
+<text x="18" y="30" font-size="13" font-weight="700" class="ink" text-anchor="start">Before: the rule is copied</text>
+<text x="18" y="46" font-size="11" font-weight="400" class="mute" text-anchor="start">five texts to keep in sync by hand</text>
+<rect x="18" y="58" width="58" height="74" rx="10" class="f-prose s-prose" stroke-width="1.2"/>
+<text x="47.0" y="92.5" font-size="12" font-weight="700" class="t-prose" text-anchor="middle">R12</text>
+<text x="47.0" y="108.5" font-size="11" font-weight="400" class="t-prose" text-anchor="middle">copy</text>
+<rect x="28" y="106" width="38" height="3" rx="1.5" class="f-prose" opacity=".9"/>
+<rect x="28" y="113" width="30" height="3" rx="1.5" class="f-prose" opacity=".9"/>
+<rect x="28" y="120" width="22" height="3" rx="1.5" class="f-prose" opacity=".9"/>
+<rect x="84" y="58" width="58" height="74" rx="10" class="f-prose s-prose" stroke-width="1.2"/>
+<text x="113.0" y="92.5" font-size="12" font-weight="700" class="t-prose" text-anchor="middle">R12</text>
+<text x="113.0" y="108.5" font-size="11" font-weight="400" class="t-prose" text-anchor="middle">copy</text>
+<rect x="94" y="106" width="38" height="3" rx="1.5" class="f-prose" opacity=".9"/>
+<rect x="94" y="113" width="30" height="3" rx="1.5" class="f-prose" opacity=".9"/>
+<rect x="94" y="120" width="22" height="3" rx="1.5" class="f-prose" opacity=".9"/>
+<rect x="150" y="58" width="58" height="74" rx="10" class="f-prose s-prose" stroke-width="1.2"/>
+<text x="179.0" y="92.5" font-size="12" font-weight="700" class="t-prose" text-anchor="middle">R12</text>
+<text x="179.0" y="108.5" font-size="11" font-weight="400" class="t-prose" text-anchor="middle">copy</text>
+<rect x="160" y="106" width="38" height="3" rx="1.5" class="f-prose" opacity=".9"/>
+<rect x="160" y="113" width="30" height="3" rx="1.5" class="f-prose" opacity=".9"/>
+<rect x="160" y="120" width="22" height="3" rx="1.5" class="f-prose" opacity=".9"/>
+<rect x="216" y="58" width="58" height="74" rx="10" class="f-bad s-bad" stroke-width="1.2"/>
+<text x="245.0" y="92.5" font-size="12" font-weight="700" class="t-bad" text-anchor="middle">R12</text>
+<text x="245.0" y="108.5" font-size="11" font-weight="400" class="t-bad" text-anchor="middle">drifted</text>
+<rect x="226" y="106" width="38" height="3" rx="1.5" class="f-bad" opacity=".9"/>
+<rect x="226" y="113" width="30" height="3" rx="1.5" class="f-bad" opacity=".9"/>
+<rect x="226" y="120" width="22" height="3" rx="1.5" class="f-bad" opacity=".9"/>
+<rect x="282" y="58" width="58" height="74" rx="10" class="f-prose s-prose" stroke-width="1.2"/>
+<text x="311.0" y="92.5" font-size="12" font-weight="700" class="t-prose" text-anchor="middle">R12</text>
+<text x="311.0" y="108.5" font-size="11" font-weight="400" class="t-prose" text-anchor="middle">copy</text>
+<rect x="292" y="106" width="38" height="3" rx="1.5" class="f-prose" opacity=".9"/>
+<rect x="292" y="113" width="30" height="3" rx="1.5" class="f-prose" opacity=".9"/>
+<rect x="292" y="120" width="22" height="3" rx="1.5" class="f-prose" opacity=".9"/>
+<line x1="18" y1="158" x2="342" y2="158" class="grid"/>
+<text x="18" y="184" font-size="13" font-weight="700" class="ink" text-anchor="start">After: the rule lives once</text>
+<text x="18" y="200" font-size="11" font-weight="400" class="mute" text-anchor="start">files cite it by its code; code checks it</text>
+<rect x="18" y="212" width="58" height="40" rx="10" class="f-read s-read" stroke-width="1.2"/>
+<text x="47.0" y="236.5" font-size="11" font-weight="700" class="t-read" text-anchor="middle">cites</text>
+<line x1="47" y1="252" x2="148.0" y2="290" class="line" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="84" y="212" width="58" height="40" rx="10" class="f-read s-read" stroke-width="1.2"/>
+<text x="113.0" y="236.5" font-size="11" font-weight="700" class="t-read" text-anchor="middle">cites</text>
+<line x1="113" y1="252" x2="164.0" y2="290" class="line" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="150" y="212" width="58" height="40" rx="10" class="f-read s-read" stroke-width="1.2"/>
+<text x="179.0" y="236.5" font-size="11" font-weight="700" class="t-read" text-anchor="middle">cites</text>
+<line x1="179" y1="252" x2="180.0" y2="290" class="line" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="216" y="212" width="58" height="40" rx="10" class="f-read s-read" stroke-width="1.2"/>
+<text x="245.0" y="236.5" font-size="11" font-weight="700" class="t-read" text-anchor="middle">cites</text>
+<line x1="245" y1="252" x2="196.0" y2="290" class="line" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="282" y="212" width="58" height="40" rx="10" class="f-read s-read" stroke-width="1.2"/>
+<text x="311.0" y="236.5" font-size="11" font-weight="700" class="t-read" text-anchor="middle">cites</text>
+<line x1="311" y1="252" x2="212.0" y2="290" class="line" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="90.0" y="292" width="180" height="46" rx="10" class="f-model s-model" stroke-width="1.2"/>
+<text x="180.0" y="313.0" font-size="13" font-weight="700" class="t-model" text-anchor="middle">R12 in the model</text>
+<text x="180.0" y="329.0" font-size="11" font-weight="400" class="t-model" text-anchor="middle">statement · checks · sources</text>
+</svg>

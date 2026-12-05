@@ -1,0 +1,35 @@
+# The example module's actions. The gates make the agent's hook ask the model first.
+Action:
+
+  - id: deploy-app
+    label: Deploy an app
+    executor: agent
+    privilege: user
+    applies_to: App
+    preconditions: [repo-clean-pushed, tests-before-deploy]
+    effects: ["The app runs its last commit"]
+    command: deploy-app {slug}
+    gates:
+      - {pattern: "\\bdeploy-app\\s+(?P<target>[\\w-]+)", target_by: slug}
+      - {pattern: "\\bsystemctl\\s+--user\\s+(?:-\\S+\\s+)*(?:start|restart|enable\\s+--now)\\s+(?P<target>[\\w-]+)", target_by: service.unit}
+
+  - id: reinstall-root-copies
+    label: Reinstall the root copies
+    description: Copies the scripts that run as root to root-owned places; until then, the old copy runs.
+    executor: human
+    privilege: root
+    via: server_terminal
+    applies_to: InstalledCopy
+    triggered_by: [installed-copy-in-sync]
+    effects: ["The frozen copies are identical to their sources again"]
+    command: sudo bash ops/install-root-copies.sh
+
+  - id: set-app-password
+    label: Choose an app's password
+    description: Typed by the person in a root shell, never through the agent.
+    executor: human
+    privilege: root
+    via: server_terminal
+    applies_to: App
+    effects: ["The app has its password hash"]
+    command: sudo {slug}-admin set-password

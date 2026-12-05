@@ -1,0 +1,82 @@
+# An example module: small web apps on one server. Replace it with your own domain (a module per
+# domain, each importing the core). Everything here is invented.
+id: https://example.org/agent-domain-model/webapps
+name: webapps
+title: Web apps
+description: Small web apps on one server, each a service listening on the loopback.
+prefixes:
+  linkml: https://w3id.org/linkml/
+  webapps: https://example.org/agent-domain-model/webapps/
+default_prefix: webapps
+default_range: string
+imports:
+  - linkml:types
+  - ../core/schema
+
+classes:
+
+  App:
+    is_a: Project
+    description: "A web app: a repository, a service, an address, its data."
+    attributes:
+      slug:
+        required: true
+        pattern: "^[a-z0-9][a-z0-9-]*$"
+        description: Its name everywhere (folder, repository, service).
+      display_name:
+        required: true
+      icon:
+        range: AppIcon
+        required: true
+      hosting:
+        range: Hosting
+        required: true
+      service:
+        range: Service
+        inlined: true
+      endpoint:
+        range: Endpoint
+        inlined: true
+
+  Service:
+    description: The systemd unit that runs the app (a value object, written inside its app).
+    attributes:
+      unit:
+        required: true
+      scope:
+        range: ServiceScope
+        required: true
+      runs_as:
+        range: Account
+        required: true
+
+  Endpoint:
+    description: Where the app listens (a value object).
+    attributes:
+      bind:
+        required: true
+        pattern: "^127\\.0\\.0\\.1$"
+        description: Always the loopback; a reverse proxy or a VPN publishes it.
+      port:
+        range: integer
+        required: true
+        minimum_value: 1
+        maximum_value: 65535
+
+enums:
+  AppIcon:
+    description: The icons the dashboard can draw (repeated in the code, see EnumCopy).
+    permissible_values:
+      book: {}
+      wallet: {}
+      home: {}
+      leaf: {}
+  Hosting:
+    permissible_values:
+      user_service: {description: "A user service of the agent's account."}
+      system_service: {description: "A system service, under an account of its own."}
+      none: {description: "Does not run."}
+  ServiceScope:
+    permissible_values:
+      user: {}
+      system: {}

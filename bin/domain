@@ -1,0 +1,4 @@
+#!/bin/sh
+# The domain model's command. Link it into your PATH: ln -s "$PWD/bin/domain" ~/.local/bin/domain
+here="$(dirname "$(readlink -f "$0")")/.."
+exec "$here/.venv/bin/python" "$here/domain/validate.py" "$@"

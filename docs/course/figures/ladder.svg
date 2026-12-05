@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300" width="360" height="300" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-label="How the rules hold in the case study, at the audit and after phase 3">
+<title>How the rules hold in the case study, at the audit and after phase 3</title>
+<style>
+.bg{fill:#f7f5f0}.ink{fill:#24211c}.mute{fill:#6b655a}.line{stroke:#8f887a;fill:none}
+.card{fill:#fff;stroke:#ddd7ca}.grid{stroke:#e4dfd4}
+.f-model{fill:#d6efe9}.s-model{stroke:#2a8c7a}.t-model{fill:#1d6b5d}
+.f-read{fill:#dfe8f8}.s-read{stroke:#3d68b8}.t-read{fill:#2c55a0}
+.f-human{fill:#f9e9cd}.s-human{stroke:#c07a10}.t-human{fill:#8e5600}
+.f-bad{fill:#f8dddd}.s-bad{stroke:#c04848}.t-bad{fill:#a33030}
+.f-prose{fill:#ebe8e1}.s-prose{stroke:#9b9486}.t-prose{fill:#5a5449}
+.f-dark{fill:#2f2a23}.t-onDark{fill:#f7f2e8}
+@media (prefers-color-scheme: dark){
+.bg{fill:#221f1a}.ink{fill:#f1ede4}.mute{fill:#b3ab9c}.line{stroke:#8f887a}
+.card{fill:#2d2922;stroke:#463f35}.grid{stroke:#3a342c}
+.f-model{fill:#1d3a34}.t-model{fill:#8fd8c6}.f-read{fill:#22304b}.t-read{fill:#a7c2f2}
+.f-human{fill:#46361a}.t-human{fill:#f2c47e}.f-bad{fill:#472424}.t-bad{fill:#f2a3a3}
+.f-prose{fill:#36312a}.t-prose{fill:#cfc7b8}.f-dark{fill:#f1ede4}.t-onDark{fill:#24211c}
+}
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mute"/></marker></defs>
+<rect width="360" height="300" rx="14" class="bg"/>
+<text x="18" y="28" font-size="13" font-weight="700" class="ink" text-anchor="start">How the rules hold</text>
+<rect x="18" y="40" width="12" height="8" rx="2" class="f-prose s-prose"/>
+<text x="34" y="48" font-size="11" font-weight="400" class="mute" text-anchor="start">at the audit (50)</text>
+<rect x="150" y="40" width="12" height="8" rx="2" class="f-model s-model"/>
+<text x="166" y="48" font-size="11" font-weight="400" class="mute" text-anchor="start">now (65)</text>
+<text x="18" y="80" font-size="12" font-weight="700" class="ink" text-anchor="start">Locked</text>
+<text x="18" y="94" font-size="10" font-weight="400" class="mute" text-anchor="start">the OS refuses</text>
+<rect x="112" y="70" width="36.8" height="14" rx="3" class="f-prose s-prose" stroke-width="1"/>
+<text x="154.75" y="81" font-size="11" font-weight="700" class="t-prose" text-anchor="start">7</text>
+<rect x="112" y="88" width="26.2" height="14" rx="3" class="f-model s-model" stroke-width="1"/>
+<text x="144.25" y="99" font-size="11" font-weight="700" class="t-model" text-anchor="start">5</text>
+<text x="18" y="136" font-size="12" font-weight="700" class="ink" text-anchor="start">Checked</text>
+<text x="18" y="150" font-size="10" font-weight="400" class="mute" text-anchor="start">code finds it</text>
+<rect x="112" y="126" width="63.0" height="14" rx="3" class="f-prose s-prose" stroke-width="1"/>
+<text x="181.0" y="137" font-size="11" font-weight="700" class="t-prose" text-anchor="start">12</text>
+<rect x="112" y="144" width="210.0" height="14" rx="3" class="f-model s-model" stroke-width="1"/>
+<text x="328.0" y="155" font-size="11" font-weight="700" class="t-model" text-anchor="start">40</text>
+<text x="18" y="192" font-size="12" font-weight="700" class="ink" text-anchor="start">Schema</text>
+<text x="18" y="206" font-size="10" font-weight="400" class="mute" text-anchor="start">a field&#x27;s shape</text>
+<rect x="112" y="182" width="2.0" height="14" rx="3" class="f-prose s-prose" stroke-width="1"/>
+<text x="118.0" y="193" font-size="11" font-weight="700" class="t-prose" text-anchor="start">0</text>
+<rect x="112" y="200" width="15.8" height="14" rx="3" class="f-model s-model" stroke-width="1"/>
+<text x="133.75" y="211" font-size="11" font-weight="700" class="t-model" text-anchor="start">3</text>
+<text x="18" y="248" font-size="12" font-weight="700" class="ink" text-anchor="start">Written</text>
+<text x="18" y="262" font-size="10" font-weight="400" class="mute" text-anchor="start">nobody checks</text>
+<rect x="112" y="238" width="162.8" height="14" rx="3" class="f-prose s-prose" stroke-width="1"/>
+<text x="280.75" y="249" font-size="11" font-weight="700" class="t-prose" text-anchor="start">31</text>
+<rect x="112" y="256" width="89.2" height="14" rx="3" class="f-model s-model" stroke-width="1"/>
+<text x="207.25" y="267" font-size="11" font-weight="700" class="t-model" text-anchor="start">17</text>
+<text x="18" y="290" font-size="11" font-weight="400" class="mute" text-anchor="start">Phases 1–3 moved rules up, from Written to Checked.</text>
+</svg>

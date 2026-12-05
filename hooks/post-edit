@@ -1,0 +1,8 @@
+#!/bin/sh
+# PostToolUse(Edit|Write): after a change to the model (domain/), validate it (fast, offline).
+input=$(cat)
+case "$input" in
+  *"/domain/"*) ;;
+  *) exit 0 ;;
+esac
+printf '%s' "$input" | exec "$(dirname "$(readlink -f "$0")")/../bin/domain" hook post

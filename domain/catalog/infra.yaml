@@ -1,0 +1,43 @@
+# The ground: machines, who acts, under which accounts. Everything here is invented: replace it with
+# your own. No secret is written here: only where it lives and who made it.
+
+Host:
+  - id: server
+    label: A small server
+    os: Ubuntu 24.04
+    cpus: 1
+    ram_mb: 2048
+    disk_gb: 20
+
+Actor:
+  - id: you
+    label: The person who reviews
+    kind: human
+    accounts: [admin]
+  - id: agent
+    label: The coding agent
+    kind: agent
+    accounts: [agent]
+
+Account:
+  - id: admin
+    label: The person's admin account
+    system: unix
+    privilege: root
+  - id: agent
+    label: The account the agent runs as
+    system: unix
+    privilege: sudo_allowed
+    sudo_commands: [/usr/local/sbin/publish-app]
+  - id: budget
+    label: The Budget app's own account
+    system: unix
+    privilege: user
+
+Guide:
+  - id: guide-workspace
+    label: The workspace guide
+    path: AGENTS.md
+    kind: agent_guide
+    loaded: always
+    views: [apps-table, rule-list]

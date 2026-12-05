@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 430" width="360" height="430" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-label="From a drifted fact to a human action, told once">
+<title>From a drifted fact to a human action, told once</title>
+<style>
+.bg{fill:#f7f5f0}.ink{fill:#24211c}.mute{fill:#6b655a}.line{stroke:#8f887a;fill:none}
+.card{fill:#fff;stroke:#ddd7ca}.grid{stroke:#e4dfd4}
+.f-model{fill:#d6efe9}.s-model{stroke:#2a8c7a}.t-model{fill:#1d6b5d}
+.f-read{fill:#dfe8f8}.s-read{stroke:#3d68b8}.t-read{fill:#2c55a0}
+.f-human{fill:#f9e9cd}.s-human{stroke:#c07a10}.t-human{fill:#8e5600}
+.f-bad{fill:#f8dddd}.s-bad{stroke:#c04848}.t-bad{fill:#a33030}
+.f-prose{fill:#ebe8e1}.s-prose{stroke:#9b9486}.t-prose{fill:#5a5449}
+.f-dark{fill:#2f2a23}.t-onDark{fill:#f7f2e8}
+@media (prefers-color-scheme: dark){
+.bg{fill:#221f1a}.ink{fill:#f1ede4}.mute{fill:#b3ab9c}.line{stroke:#8f887a}
+.card{fill:#2d2922;stroke:#463f35}.grid{stroke:#3a342c}
+.f-model{fill:#1d3a34}.t-model{fill:#8fd8c6}.f-read{fill:#22304b}.t-read{fill:#a7c2f2}
+.f-human{fill:#46361a}.t-human{fill:#f2c47e}.f-bad{fill:#472424}.t-bad{fill:#f2a3a3}
+.f-prose{fill:#36312a}.t-prose{fill:#cfc7b8}.f-dark{fill:#f1ede4}.t-onDark{fill:#24211c}
+}
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mute"/></marker></defs>
+<rect width="360" height="430" rx="14" class="bg"/>
+<text x="18" y="28" font-size="13" font-weight="700" class="ink" text-anchor="start">Obligations: when it is your turn</text>
+<line x1="36" y1="66" x2="36" y2="108" class="line" stroke-width="1.4"/>
+<circle cx="36" cy="66" r="14" class="f-model s-model" stroke-width="1.4"/>
+<text x="36" y="70" font-size="12" font-weight="700" class="t-model" text-anchor="middle">1</text>
+<text x="62" y="64" font-size="13" font-weight="700" class="ink" text-anchor="start">A fact drifts</text>
+<text x="62" y="80" font-size="11" font-weight="400" class="mute" text-anchor="start">the root copy ≠ its source</text>
+<line x1="36" y1="126" x2="36" y2="168" class="line" stroke-width="1.4"/>
+<circle cx="36" cy="126" r="14" class="f-model s-model" stroke-width="1.4"/>
+<text x="36" y="130" font-size="12" font-weight="700" class="t-model" text-anchor="middle">2</text>
+<text x="62" y="124" font-size="13" font-weight="700" class="ink" text-anchor="start">A rule fails</text>
+<text x="62" y="140" font-size="11" font-weight="400" class="mute" text-anchor="start">R06, checked live</text>
+<line x1="36" y1="186" x2="36" y2="228" class="line" stroke-width="1.4"/>
+<circle cx="36" cy="186" r="14" class="f-human s-human" stroke-width="1.4"/>
+<text x="36" y="190" font-size="12" font-weight="700" class="t-human" text-anchor="middle">3</text>
+<text x="62" y="184" font-size="13" font-weight="700" class="ink" text-anchor="start">An action is pending</text>
+<text x="62" y="200" font-size="11" font-weight="400" class="mute" text-anchor="start">who: you · exact command</text>
+<line x1="36" y1="246" x2="36" y2="288" class="line" stroke-width="1.4"/>
+<circle cx="36" cy="246" r="14" class="f-read s-read" stroke-width="1.4"/>
+<text x="36" y="250" font-size="12" font-weight="700" class="t-read" text-anchor="middle">4</text>
+<text x="62" y="244" font-size="13" font-weight="700" class="ink" text-anchor="start">The agent tells you, once</text>
+<text x="62" y="260" font-size="11" font-weight="400" class="mute" text-anchor="start">Stop hook, end of its turn</text>
+<line x1="36" y1="306" x2="36" y2="348" class="line" stroke-width="1.4"/>
+<circle cx="36" cy="306" r="14" class="f-human s-human" stroke-width="1.4"/>
+<text x="36" y="310" font-size="12" font-weight="700" class="t-human" text-anchor="middle">5</text>
+<text x="62" y="304" font-size="13" font-weight="700" class="ink" text-anchor="start">You run it</text>
+<text x="62" y="320" font-size="11" font-weight="400" class="mute" text-anchor="start">in the server&#x27;s terminal</text>
+<circle cx="36" cy="366" r="14" class="f-model s-model" stroke-width="1.4"/>
+<text x="36" y="370" font-size="12" font-weight="700" class="t-model" text-anchor="middle">6</text>
+<text x="62" y="364" font-size="13" font-weight="700" class="ink" text-anchor="start">Green again</text>
+<text x="62" y="380" font-size="11" font-weight="400" class="mute" text-anchor="start">nothing pending</text>
+<circle cx="24" cy="414" r="6" class="f-model s-model"/>
+<text x="36" y="418" font-size="11" font-weight="400" class="mute" text-anchor="start">the model</text>
+<circle cx="134" cy="414" r="6" class="f-read s-read"/>
+<text x="146" y="418" font-size="11" font-weight="400" class="mute" text-anchor="start">the agent</text>
+<circle cx="244" cy="414" r="6" class="f-human s-human"/>
+<text x="256" y="418" font-size="11" font-weight="400" class="mute" text-anchor="start">you</text>
+</svg>

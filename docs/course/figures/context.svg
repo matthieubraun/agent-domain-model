@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300" width="360" height="300" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-label="What single-sourcing changed in the guides (phase 2)">
+<title>What single-sourcing changed in the guides (phase 2)</title>
+<style>
+.bg{fill:#f7f5f0}.ink{fill:#24211c}.mute{fill:#6b655a}.line{stroke:#8f887a;fill:none}
+.card{fill:#fff;stroke:#ddd7ca}.grid{stroke:#e4dfd4}
+.f-model{fill:#d6efe9}.s-model{stroke:#2a8c7a}.t-model{fill:#1d6b5d}
+.f-read{fill:#dfe8f8}.s-read{stroke:#3d68b8}.t-read{fill:#2c55a0}
+.f-human{fill:#f9e9cd}.s-human{stroke:#c07a10}.t-human{fill:#8e5600}
+.f-bad{fill:#f8dddd}.s-bad{stroke:#c04848}.t-bad{fill:#a33030}
+.f-prose{fill:#ebe8e1}.s-prose{stroke:#9b9486}.t-prose{fill:#5a5449}
+.f-dark{fill:#2f2a23}.t-onDark{fill:#f7f2e8}
+@media (prefers-color-scheme: dark){
+.bg{fill:#221f1a}.ink{fill:#f1ede4}.mute{fill:#b3ab9c}.line{stroke:#8f887a}
+.card{fill:#2d2922;stroke:#463f35}.grid{stroke:#3a342c}
+.f-model{fill:#1d3a34}.t-model{fill:#8fd8c6}.f-read{fill:#22304b}.t-read{fill:#a7c2f2}
+.f-human{fill:#46361a}.t-human{fill:#f2c47e}.f-bad{fill:#472424}.t-bad{fill:#f2a3a3}
+.f-prose{fill:#36312a}.t-prose{fill:#cfc7b8}.f-dark{fill:#f1ede4}.t-onDark{fill:#24211c}
+}
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mute"/></marker></defs>
+<rect width="360" height="300" rx="14" class="bg"/>
+<text x="18" y="28" font-size="13" font-weight="700" class="ink" text-anchor="start">The guides, before and after</text>
+<text x="18" y="60" font-size="12" font-weight="700" class="ink" text-anchor="start">Lines of guides</text>
+<rect x="18" y="68" width="240.0" height="12" rx="3" class="f-prose s-prose" stroke-width="1"/>
+<text x="264.0" y="78" font-size="11" font-weight="700" class="t-prose" text-anchor="start">1094</text>
+<rect x="18" y="84" width="149.2" height="12" rx="3" class="f-model s-model" stroke-width="1"/>
+<text x="173.17733089579525" y="94" font-size="11" font-weight="700" class="t-model" text-anchor="start">680</text>
+<text x="18" y="120" font-size="12" font-weight="700" class="ink" text-anchor="start">“No private data”, mentions</text>
+<rect x="18" y="128" width="240.0" height="12" rx="3" class="f-prose s-prose" stroke-width="1"/>
+<text x="264.0" y="138" font-size="11" font-weight="700" class="t-prose" text-anchor="start">15</text>
+<rect x="18" y="144" width="80.0" height="12" rx="3" class="f-model s-model" stroke-width="1"/>
+<text x="104.0" y="154" font-size="11" font-weight="700" class="t-model" text-anchor="start">5</text>
+<text x="18" y="180" font-size="12" font-weight="700" class="ink" text-anchor="start">Port range written</text>
+<rect x="18" y="188" width="240.0" height="12" rx="3" class="f-prose s-prose" stroke-width="1"/>
+<text x="264.0" y="198" font-size="11" font-weight="700" class="t-prose" text-anchor="start">9</text>
+<rect x="18" y="204" width="26.7" height="12" rx="3" class="f-model s-model" stroke-width="1"/>
+<text x="50.66666666666667" y="214" font-size="11" font-weight="700" class="t-model" text-anchor="start">1</text>
+<text x="18" y="240" font-size="12" font-weight="700" class="ink" text-anchor="start">Always-loaded guide, KB</text>
+<rect x="18" y="248" width="150.4" height="12" rx="3" class="f-prose s-prose" stroke-width="1"/>
+<text x="174.36144578313252" y="258" font-size="11" font-weight="700" class="t-prose" text-anchor="start">5.2</text>
+<rect x="18" y="264" width="240.0" height="12" rx="3" class="f-human s-human" stroke-width="1"/>
+<text x="264.0" y="274" font-size="11" font-weight="700" class="t-human" text-anchor="start">8.3</text>
+<text x="342" y="240" font-size="10" font-weight="500" class="t-human" text-anchor="end">grew: the rule index</text>
+<text x="18" y="292" font-size="10" font-weight="400" class="mute" text-anchor="start">grey: before · colour: after</text>
+</svg>

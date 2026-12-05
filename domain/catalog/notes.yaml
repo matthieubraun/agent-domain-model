@@ -1,0 +1,30 @@
+# An app with personal data: it may run as the agent's account.
+App:
+  - id: notes
+    label: Notes
+    description: Shared notes and to-do lists.
+    status: active
+    slug: notes
+    display_name: Notes
+    icon: book
+    host: server
+    repository: {name: notes, path: notes, visibility: private}
+    hosting: user_service
+    service: {unit: notes, scope: user, runs_as: agent}
+    endpoint: {bind: 127.0.0.1, port: 8101}
+    data:
+      - id: notes-db
+        location: notes/data/app.db
+        sensitivity: personal
+    secrets:
+      - id: notes-share-link
+        kind: share_link
+        reference: NOTES_SHARE_URL (environment of the notes service)
+        exists: true
+
+EnumCopy:
+  - id: icons-notes-frontend
+    label: The icons the dashboard draws
+    enum: AppIcon
+    file: notes/frontend/icons.ts
+    symbol: ICONS

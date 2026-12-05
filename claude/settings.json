@@ -1,0 +1,28 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/path/to/agent-domain-model/hooks/pre-bash",
+            "timeout": 60,
+            "statusMessage": "The domain model checks this command…"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [{"type": "command", "command": "/path/to/agent-domain-model/hooks/post-edit", "timeout": 30}]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [{"type": "command", "command": "/path/to/agent-domain-model/hooks/stop", "timeout": 30}]
+      }
+    ]
+  }
+}

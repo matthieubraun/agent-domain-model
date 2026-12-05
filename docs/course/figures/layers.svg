@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 436" width="360" height="436" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-label="Architecture: ontology, rules and catalog feed one engine, which projects, enforces and shows">
+<title>Architecture: ontology, rules and catalog feed one engine, which projects, enforces and shows</title>
+<style>
+.bg{fill:#f7f5f0}.ink{fill:#24211c}.mute{fill:#6b655a}.line{stroke:#8f887a;fill:none}
+.card{fill:#fff;stroke:#ddd7ca}.grid{stroke:#e4dfd4}
+.f-model{fill:#d6efe9}.s-model{stroke:#2a8c7a}.t-model{fill:#1d6b5d}
+.f-read{fill:#dfe8f8}.s-read{stroke:#3d68b8}.t-read{fill:#2c55a0}
+.f-human{fill:#f9e9cd}.s-human{stroke:#c07a10}.t-human{fill:#8e5600}
+.f-bad{fill:#f8dddd}.s-bad{stroke:#c04848}.t-bad{fill:#a33030}
+.f-prose{fill:#ebe8e1}.s-prose{stroke:#9b9486}.t-prose{fill:#5a5449}
+.f-dark{fill:#2f2a23}.t-onDark{fill:#f7f2e8}
+@media (prefers-color-scheme: dark){
+.bg{fill:#221f1a}.ink{fill:#f1ede4}.mute{fill:#b3ab9c}.line{stroke:#8f887a}
+.card{fill:#2d2922;stroke:#463f35}.grid{stroke:#3a342c}
+.f-model{fill:#1d3a34}.t-model{fill:#8fd8c6}.f-read{fill:#22304b}.t-read{fill:#a7c2f2}
+.f-human{fill:#46361a}.t-human{fill:#f2c47e}.f-bad{fill:#472424}.t-bad{fill:#f2a3a3}
+.f-prose{fill:#36312a}.t-prose{fill:#cfc7b8}.f-dark{fill:#f1ede4}.t-onDark{fill:#24211c}
+}
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mute"/></marker></defs>
+<rect width="360" height="436" rx="14" class="bg"/>
+<text x="18" y="28" font-size="13" font-weight="700" class="ink" text-anchor="start">The model (versioned YAML)</text>
+<rect x="18" y="40" width="324" height="50" rx="10" class="f-model s-model" stroke-width="1.2"/>
+<text x="30" y="60" font-size="13" font-weight="700" class="t-model" text-anchor="start">Ontology</text>
+<text x="30" y="76" font-size="11" font-weight="400" class="t-model" text-anchor="start">the kinds of things: classes, enums</text>
+<rect x="18" y="98" width="324" height="50" rx="10" class="f-model s-model" stroke-width="1.2"/>
+<text x="30" y="118" font-size="13" font-weight="700" class="t-model" text-anchor="start">Rules &amp; actions</text>
+<text x="30" y="134" font-size="11" font-weight="400" class="t-model" text-anchor="start">constraints, checks, who does what</text>
+<rect x="18" y="156" width="324" height="50" rx="10" class="f-model s-model" stroke-width="1.2"/>
+<text x="30" y="176" font-size="13" font-weight="700" class="t-model" text-anchor="start">Catalog</text>
+<text x="30" y="192" font-size="11" font-weight="400" class="t-model" text-anchor="start">the real things: apps, ports, secrets…</text>
+<text x="330" y="60" font-size="10" font-weight="400" class="t-model" text-anchor="end">schema.yaml</text>
+<text x="330" y="118" font-size="10" font-weight="400" class="t-model" text-anchor="end">rules.yaml · checks.py</text>
+<text x="330" y="176" font-size="10" font-weight="400" class="t-model" text-anchor="end">catalog/*.yaml</text>
+<line x1="130" y1="208" x2="130" y2="236" class="line" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="18" y="238" width="216" height="64" rx="10" class="f-dark"/>
+<text x="30" y="262" font-size="13" font-weight="700" class="t-onDark" text-anchor="start">domain — the engine</text>
+<text x="30" y="280" font-size="11" font-weight="400" class="t-onDark" text-anchor="start">validate · can · pending</text>
+<text x="30" y="294" font-size="11" font-weight="400" class="t-onDark" text-anchor="start">sync · show · rules · --json</text>
+<rect x="246" y="238" width="96" height="64" rx="10" class="f-prose s-prose" stroke-width="1.2"/>
+<text x="258" y="258" font-size="12" font-weight="700" class="t-prose" text-anchor="start">The server</text>
+<text x="258" y="274" font-size="11" font-weight="400" class="t-prose" text-anchor="start">files, services,</text>
+<text x="258" y="288" font-size="11" font-weight="400" class="t-prose" text-anchor="start">git (live)</text>
+<line x1="246" y1="270" x2="236" y2="270" class="line" stroke-width="1.4" marker-end="url(#a)"/>
+<line x1="126" y1="304" x2="69.33333333333334" y2="338" class="line" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="18.0" y="340" width="102.66666666666667" height="80" rx="10" class="f-read s-read" stroke-width="1.2"/>
+<text x="30.0" y="360" font-size="13" font-weight="700" class="t-read" text-anchor="start">Projects</text>
+<text x="30.0" y="376" font-size="11" font-weight="400" class="t-read" text-anchor="start">guides</text>
+<text x="30.0" y="390" font-size="11" font-weight="400" class="t-read" text-anchor="start">app.json</text>
+<text x="30.0" y="404" font-size="11" font-weight="400" class="t-read" text-anchor="start">JSON</text>
+<line x1="126" y1="304" x2="180.00000000000003" y2="338" class="line" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="128.66666666666669" y="340" width="102.66666666666667" height="80" rx="10" class="f-human s-human" stroke-width="1.2"/>
+<text x="140.66666666666669" y="360" font-size="13" font-weight="700" class="t-human" text-anchor="start">Enforces</text>
+<text x="140.66666666666669" y="376" font-size="11" font-weight="400" class="t-human" text-anchor="start">hooks, CI</text>
+<text x="140.66666666666669" y="390" font-size="11" font-weight="400" class="t-human" text-anchor="start">deploy-app</text>
+<text x="140.66666666666669" y="404" font-size="11" font-weight="400" class="t-human" text-anchor="start">root deploy</text>
+<line x1="126" y1="304" x2="290.6666666666667" y2="338" class="line" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="239.33333333333334" y="340" width="102.66666666666667" height="80" rx="10" class="f-read s-read" stroke-width="1.2"/>
+<text x="251.33333333333334" y="360" font-size="13" font-weight="700" class="t-read" text-anchor="start">Shows</text>
+<text x="251.33333333333334" y="376" font-size="11" font-weight="400" class="t-read" text-anchor="start">a dashboard</text>
+<text x="251.33333333333334" y="390" font-size="11" font-weight="400" class="t-read" text-anchor="start">docs app</text>
+<text x="251.33333333333334" y="404" font-size="11" font-weight="400" class="t-read" text-anchor="start">alerts</text>
+</svg>

@@ -1,0 +1,30 @@
+# The core's actions: valid in any domain. executor says WHO acts; a "human" action is a question
+# the model asks a person, at the right moment. gates say which shell commands perform it.
+Action:
+
+  - id: create-repo
+    label: Create a project's repository
+    description: Its Project entry comes first (R11).
+    executor: agent
+    privilege: user
+    applies_to: Project
+    effects: ["A repository on GitHub"]
+    command: gh repo create {repository.name} --private --source . --push
+    gates:
+      - {pattern: "\\bgh\\s+repo\\s+create\\s+(?:[\\w.-]+/)?(?P<target>[\\w.-]+)", target_by: repository.name}
+
+  - id: install-third-party-skill
+    label: Install a third-party skill
+    executor: agent
+    privilege: user
+    approval: ask_user
+    effects: ["One more skill for the agent"]
+
+  - id: change-private-data
+    label: Change private data
+    description: Only a person does it, after a backup; the agent never reads that data (R01, R02).
+    executor: human
+    privilege: user
+    via: pc
+    applies_to: DataStore
+    effects: ["The data changes, after a backup"]

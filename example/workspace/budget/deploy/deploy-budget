@@ -1,0 +1,4 @@
+#!/bin/sh
+# Example of a script that runs as root: a human installs a root-owned copy of it (R05, R06).
+set -eu
+systemctl restart budget

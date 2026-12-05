@@ -1,0 +1,194 @@
+# The core's rules. Each says how it holds: written 📝, schema 📐, checked ⚙️ (a function of
+# checks.py carries its id), locked 🔒; and, when it is checked, at which level (catalog or live).
+Rule:
+
+  # --- private data and privileges
+
+  - id: real-data-locked
+    code: R01
+    label: The agent cannot read private data
+    statement: >-
+      Private data is not readable by the agent's account; the system forbids it (file modes), and
+      the live check verifies that the lock still holds, without reading anything.
+    enforcement: locked
+    level: live
+    applies_to: DataStore
+
+  - id: private-data-not-agent-readable
+    code: R02
+    label: No agent account reads private data
+    statement: >-
+      No account an agent uses can read private data, neither directly nor because a service that
+      runs under that account owns it (a derived fact).
+    enforcement: checked
+    level: catalog
+    applies_to: DataStore
+
+  - id: sudo-allowlist
+    code: R03
+    label: Root only through the allowed commands
+    statement: The agent's account runs as root only the commands the catalog lists (sudoers).
+    enforcement: locked
+    level: live
+    applies_to: Account
+
+  - id: agent-no-root
+    code: R04
+    label: An agent never has root
+    statement: An action of the agent never runs as root; with sudo, it only uses allowed commands.
+    enforcement: checked
+    level: catalog
+    applies_to: Action
+
+  - id: installed-copy-by-human
+    code: R05
+    label: Nothing the agent can edit runs as root
+    statement: A frozen copy is installed by a human action as root, never by the agent.
+    enforcement: checked
+    level: catalog
+    applies_to: InstalledCopy
+
+  - id: installed-copy-in-sync
+    code: R06
+    label: A changed frozen copy waits for its reinstall
+    statement: >-
+      Every frozen copy is identical to its source; otherwise the (human, root) action that
+      installs it is pending.
+    enforcement: checked
+    level: live
+    applies_to: InstalledCopy
+
+  - id: human-action-has-command
+    code: R07
+    label: A human root action has its exact command
+    statement: When an action needs root, a human runs it, from a named place (via), with the exact command to paste.
+    enforcement: checked
+    level: catalog
+    severity: warning
+    applies_to: Action
+
+  # --- secrets
+
+  - id: no-secret-values
+    code: R08
+    label: Never a secret's value in a file
+    statement: The model holds references to secrets only; no token, private key or long random string.
+    enforcement: checked
+    level: catalog
+    applies_to: Secret
+
+  - id: secret-origin-known
+    code: R09
+    label: Every secret says who created it
+    statement: Each secret says who created it (human, agent, system).
+    enforcement: checked
+    level: catalog
+    severity: warning
+    applies_to: Secret
+
+  # --- actions: gates and obligations
+
+  - id: actions-gated
+    code: R10
+    label: A gated action runs only if the model allows it
+    statement: >-
+      A command that performs a gated action (its Action's gates) asks "domain can" first; an
+      error that concerns its target, or a failing precondition, stops it.
+    enforcement: checked
+    checked_by: domain/agent_hooks.py
+    applies_to: Action
+
+  - id: entry-first
+    code: R11
+    label: Declare first, then create
+    statement: >-
+      A project has its catalog entry (status planned) before it has a repository, a service or an
+      address: a gated command whose target has no entry is refused.
+    enforcement: checked
+    checked_by: domain/agent_hooks.py
+    applies_to: Project
+
+  - id: human-actions-announced
+    code: R12
+    label: A human is asked when the model requires it, once
+    statement: >-
+      When the model requires an action of a human (a frozen copy to reinstall, a password to
+      choose…), the agent tells them at the end of its turn, once, with the exact command; it does
+      not do it for them.
+    enforcement: checked
+    checked_by: domain/agent_hooks.py
+    applies_to: Action
+
+  # --- repositories
+
+  - id: repo-clean-pushed
+    code: R13
+    label: Repositories committed and pushed
+    statement: Nothing stays uncommitted or unpushed, except an exception declared with its reason.
+    enforcement: checked
+    level: live
+    severity: warning
+    applies_to: Project
+
+  - id: never-force-push-or-delete
+    code: R14
+    label: Never a force-push or a deleted repository
+    statement: The agent never forces a push and never deletes a repository.
+    enforcement: written
+    applies_to: Project
+
+  - id: invented-test-data
+    code: R15
+    label: Invented test data
+    statement: Tests use invented data; the diff is read for personal data before each commit.
+    enforcement: written
+    applies_to: Project
+
+  # --- guides and code that repeat the model
+
+  - id: sources-exist
+    code: R16
+    label: Cited sources exist
+    statement: Every "file:line" the model cites exists, and so does the line.
+    enforcement: checked
+    level: live
+    severity: warning
+    applies_to: Thing
+
+  - id: generated-views-in-sync
+    code: R17
+    label: Generated parts of the guides are up to date
+    statement: >-
+      Every part of a guide produced from the catalog (the rule list…) is identical to what the
+      catalog produces now; it is never written by hand.
+    enforcement: checked
+    level: live
+    applies_to: Guide
+
+  - id: guide-rule-refs-exist
+    code: R18
+    label: Guides cite only rules that exist
+    statement: Every rule code a guide cites (R12…) exists in the catalog.
+    enforcement: checked
+    level: live
+    applies_to: Guide
+
+  - id: guide-copies-in-sync
+    code: R19
+    label: An installed guide is identical to its original
+    statement: >-
+      A guide the agent reads elsewhere than its versioned original (a link or a copy, like a
+      skill) has the same content.
+    enforcement: checked
+    level: live
+    severity: warning
+    applies_to: Guide
+
+  - id: enum-copies-match
+    code: R20
+    label: A list repeated in the code is the model's
+    statement: When the code repeats an enum of the model, it has exactly the same values, no more, no fewer.
+    enforcement: checked
+    level: live
+    severity: warning
+    applies_to: EnumCopy

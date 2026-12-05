@@ -1,0 +1,69 @@
+# The example module's rules (codes after the core's).
+Rule:
+
+  - id: loopback-only
+    code: R21
+    label: An app listens on the loopback
+    statement: An app binds 127.0.0.1; only the reverse proxy or the VPN makes it reachable.
+    enforcement: schema
+    constrains: Endpoint.bind
+    applies_to: App
+
+  - id: icon-known
+    code: R22
+    label: An icon from a closed list
+    statement: An app's icon is one the dashboard can draw.
+    enforcement: schema
+    constrains: App.icon
+    applies_to: App
+
+  - id: user-app-port-range
+    code: R23
+    label: User services on ports 8100-8199
+    statement: An app run as a user service listens on a port from 8100 to 8199.
+    enforcement: checked
+    level: catalog
+    applies_to: App
+
+  - id: ports-unique
+    code: R24
+    label: One port per service
+    statement: Two apps never share a port.
+    enforcement: checked
+    level: catalog
+    applies_to: App
+
+  - id: private-data-own-account
+    code: R25
+    label: Private data ⇒ a system service under its own account
+    statement: >-
+      An app that stores private data runs as a system service under an account of its own, never
+      as the agent's account (with R02, the agent then cannot read that data).
+    enforcement: checked
+    level: catalog
+    applies_to: App
+
+  - id: hosting-consistent
+    code: R26
+    label: The hosting says how the app runs
+    statement: A user or system service has a service of that scope and an endpoint; "none" has neither.
+    enforcement: checked
+    level: catalog
+    applies_to: App
+
+  - id: service-running
+    code: R27
+    label: Declared services run
+    statement: Every active app's service is running.
+    enforcement: checked
+    level: live
+    severity: warning
+    applies_to: App
+
+  - id: tests-before-deploy
+    code: R28
+    label: Tests pass before a deploy
+    statement: The app's tests pass before it is deployed.
+    enforcement: written
+    description: Written only, as an example of a reminder; deploy-app scripts usually run the tests.
+    applies_to: App

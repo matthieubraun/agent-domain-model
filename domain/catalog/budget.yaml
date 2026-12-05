@@ -1,0 +1,55 @@
+# An app with private data: a system service under its own account, out of the agent's reach.
+App:
+  - id: budget
+    label: Budget
+    description: Household money; private, so the agent never reads its data.
+    status: active
+    slug: budget
+    display_name: Budget
+    icon: wallet
+    host: server
+    repository: {name: budget, path: budget, visibility: private}
+    hosting: system_service
+    service: {unit: budget, scope: system, runs_as: budget}
+    endpoint: {bind: 127.0.0.1, port: 8000}
+    data:
+      - id: budget-db
+        location: /var/lib/budget/app.db
+        sensitivity: private
+    secrets:
+      - id: budget-password
+        kind: password
+        reference: /var/lib/budget/password.hash
+        stored_as: hash
+        created_by: human
+        created_with: set-app-password
+        exists: false
+
+  - id: recipes
+    label: Recipes
+    description: Declared, not created yet (status planned).
+    status: planned
+    slug: recipes
+    display_name: Recipes
+    icon: leaf
+    host: server
+    repository: {name: recipes, path: recipes, visibility: private}
+    hosting: user_service
+    service: {unit: recipes, scope: user, runs_as: agent}
+    endpoint: {bind: 127.0.0.1, port: 8102}
+
+InstalledCopy:
+  - id: copy-budget-deploy
+    label: The Budget deploy script, run as root
+    source: budget/deploy/deploy-budget
+    target: /usr/local/sbin/deploy-budget
+    installed_by: reinstall-root-copies
+    owner: admin
+    host: server
+
+Exemption:
+  - id: notes-link-origin-unknown
+    rule: secret-origin-known
+    subject: Secret:notes-share-link
+    reason: Made before the model existed; nobody remembers who created it (an example exception).
+    since: 2026-01-01

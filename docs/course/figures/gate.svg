@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 440" width="360" height="440" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-label="One decision point, several enforcement points">
+<title>One decision point, several enforcement points</title>
+<style>
+.bg{fill:#f7f5f0}.ink{fill:#24211c}.mute{fill:#6b655a}.line{stroke:#8f887a;fill:none}
+.card{fill:#fff;stroke:#ddd7ca}.grid{stroke:#e4dfd4}
+.f-model{fill:#d6efe9}.s-model{stroke:#2a8c7a}.t-model{fill:#1d6b5d}
+.f-read{fill:#dfe8f8}.s-read{stroke:#3d68b8}.t-read{fill:#2c55a0}
+.f-human{fill:#f9e9cd}.s-human{stroke:#c07a10}.t-human{fill:#8e5600}
+.f-bad{fill:#f8dddd}.s-bad{stroke:#c04848}.t-bad{fill:#a33030}
+.f-prose{fill:#ebe8e1}.s-prose{stroke:#9b9486}.t-prose{fill:#5a5449}
+.f-dark{fill:#2f2a23}.t-onDark{fill:#f7f2e8}
+@media (prefers-color-scheme: dark){
+.bg{fill:#221f1a}.ink{fill:#f1ede4}.mute{fill:#b3ab9c}.line{stroke:#8f887a}
+.card{fill:#2d2922;stroke:#463f35}.grid{stroke:#3a342c}
+.f-model{fill:#1d3a34}.t-model{fill:#8fd8c6}.f-read{fill:#22304b}.t-read{fill:#a7c2f2}
+.f-human{fill:#46361a}.t-human{fill:#f2c47e}.f-bad{fill:#472424}.t-bad{fill:#f2a3a3}
+.f-prose{fill:#36312a}.t-prose{fill:#cfc7b8}.f-dark{fill:#f1ede4}.t-onDark{fill:#24211c}
+}
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mute"/></marker></defs>
+<rect width="360" height="440" rx="14" class="bg"/>
+<text x="18" y="28" font-size="13" font-weight="700" class="ink" text-anchor="start">Who asks, before acting</text>
+<rect x="18.0" y="40" width="158.0" height="54" rx="10" class="f-human s-human" stroke-width="1.2"/>
+<text x="30.0" y="60" font-size="13" font-weight="700" class="t-human" text-anchor="start">Agent hook</text>
+<text x="30.0" y="76" font-size="11" font-weight="400" class="t-human" text-anchor="start">before a command</text>
+<rect x="184.0" y="40" width="158.0" height="54" rx="10" class="f-human s-human" stroke-width="1.2"/>
+<text x="196.0" y="60" font-size="13" font-weight="700" class="t-human" text-anchor="start">deploy-app</text>
+<text x="196.0" y="76" font-size="11" font-weight="400" class="t-human" text-anchor="start">the normal deploy</text>
+<rect x="18.0" y="102" width="158.0" height="54" rx="10" class="f-human s-human" stroke-width="1.2"/>
+<text x="30.0" y="122" font-size="13" font-weight="700" class="t-human" text-anchor="start">Root deploy</text>
+<text x="30.0" y="138" font-size="11" font-weight="400" class="t-human" text-anchor="start">frozen script</text>
+<rect x="184.0" y="102" width="158.0" height="54" rx="10" class="f-human s-human" stroke-width="1.2"/>
+<text x="196.0" y="122" font-size="13" font-weight="700" class="t-human" text-anchor="start">CI</text>
+<text x="196.0" y="138" font-size="11" font-weight="400" class="t-human" text-anchor="start">on every push</text>
+<line x1="180.0" y1="162" x2="180.0" y2="196" class="line" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="188.0" y="184" font-size="10" font-weight="400" class="mute" text-anchor="start">“may I?”</text>
+<rect x="40" y="198" width="280" height="62" rx="10" class="f-dark"/>
+<text x="180.0" y="222" font-size="13" font-weight="700" class="t-onDark" text-anchor="middle">domain can &lt;action&gt; &lt;entry&gt;</text>
+<text x="180.0" y="240" font-size="11" font-weight="400" class="t-onDark" text-anchor="middle">the decision point</text>
+<line x1="180.0" y1="288" x2="180.0" y2="262" class="line" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="188.0" y="280" font-size="10" font-weight="400" class="mute" text-anchor="start">facts</text>
+<rect x="18" y="290" width="324" height="44" rx="10" class="f-model s-model" stroke-width="1.2"/>
+<text x="180.0" y="317.0" font-size="12" font-weight="700" class="t-model" text-anchor="middle">Catalog + rules + live facts</text>
+<text x="18" y="366" font-size="13" font-weight="700" class="ink" text-anchor="start">The answer, with its reasons</text>
+<rect x="18" y="376" width="158.0" height="48" rx="10" class="f-model s-model" stroke-width="1.2"/>
+<text x="30" y="396" font-size="12" font-weight="700" class="t-model" text-anchor="start">✓ Allowed</text>
+<text x="30" y="412" font-size="11" font-weight="400" class="t-model" text-anchor="start">+ written reminders</text>
+<rect x="184.0" y="376" width="158.0" height="48" rx="10" class="f-bad s-bad" stroke-width="1.2"/>
+<text x="196.0" y="396" font-size="12" font-weight="700" class="t-bad" text-anchor="start">✗ Refused</text>
+<text x="196.0" y="412" font-size="11" font-weight="400" class="t-bad" text-anchor="start">R06 copy is stale</text>
+</svg>

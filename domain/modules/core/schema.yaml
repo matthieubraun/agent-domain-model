@@ -1,0 +1,393 @@
+# The core: concepts valid for any domain (web apps here, anything else tomorrow).
+# Written in a subset of LinkML (https://linkml.io): classes, attributes, is_a, range, enums.
+# validate.py compiles it to JSON Schema; real LinkML tools can read this file as it is.
+id: https://example.org/agent-domain-model/core
+name: core
+title: Core
+description: >-
+  Who acts, under which identity, on which machine; the projects and their resources (data,
+  secrets, installed copies); the actions and the rules that govern them; the guides agents read.
+prefixes:
+  linkml: https://w3id.org/linkml/
+  core: https://example.org/agent-domain-model/core/
+default_prefix: core
+default_range: string
+imports:
+  - linkml:types
+
+classes:
+
+  Thing:
+    abstract: true
+    description: Anything that has an entry and an id.
+    attributes:
+      id:
+        identifier: true
+        pattern: "^[a-z0-9][a-z0-9-]*$"
+        description: A short id, unique within its family of classes.
+      label:
+        description: A readable name.
+      description:
+        description: One or two sentences.
+      sources:
+        multivalued: true
+        description: >-
+          Where it is applied or still written outside the model (code, scripts, docs), and where it
+          comes from (an audit); "file:line" relative to the workspace, or ~/…. Guides do not restate
+          a rule: they cite its code (R12).
+
+  Actor:
+    is_a: Thing
+    description: Someone or something that performs actions.
+    attributes:
+      kind:
+        range: ActorKind
+        required: true
+      accounts:
+        range: Account
+        multivalued: true
+        description: The accounts it uses.
+
+  Account:
+    is_a: Thing
+    description: A technical identity something runs or logs in as.
+    attributes:
+      system:
+        range: AccountSystem
+        required: true
+      privilege:
+        range: Privilege
+        required: true
+      sudo_commands:
+        multivalued: true
+        description: The only commands this account may run as root (sudoers).
+
+  Host:
+    is_a: Thing
+    description: A machine.
+    attributes:
+      os: {}
+      cpus:
+        range: integer
+      ram_mb:
+        range: integer
+      disk_gb:
+        range: integer
+      dns_name:
+        description: Its name on the private network.
+
+  Repository:
+    description: A git repository (a value object, always written inside its project).
+    attributes:
+      name:
+        required: true
+      path:
+        description: The clone, relative to the workspace.
+      default_branch: {}
+      visibility:
+        range: Visibility
+
+  Project:
+    is_a: Thing
+    description: Something with a repository, a guide and a status.
+    attributes:
+      status:
+        range: ProjectStatus
+        required: true
+      repository:
+        range: Repository
+        inlined: true
+      derived_from:
+        range: Project
+        description: The project it was copied from.
+      host:
+        range: Host
+      data:
+        range: DataStore
+        multivalued: true
+        inlined_as_list: true
+      secrets:
+        range: Secret
+        multivalued: true
+        inlined_as_list: true
+
+  Resource:
+    is_a: Thing
+    abstract: true
+    description: What a project owns or uses.
+    attributes:
+      host:
+        range: Host
+      owner:
+        range: Account
+
+  DataStore:
+    is_a: Resource
+    description: A place where data lives, with how sensitive it is.
+    attributes:
+      location:
+        required: true
+      sensitivity:
+        range: Sensitivity
+        required: true
+      readable_by:
+        range: Account
+        multivalued: true
+        description: Accounts that can read it (besides those the derivations add).
+
+  Secret:
+    is_a: Resource
+    description: What opens an access. NEVER its value, only where it is.
+    attributes:
+      kind:
+        range: SecretKind
+        required: true
+      reference:
+        required: true
+        description: An environment variable, a path, or the command that produces it.
+      stored_as:
+        range: SecretForm
+        description: What is stored at the reference; a hash or a public key only verify.
+      created_by:
+        range: ActorKind
+        description: Who created it; empty = unknown (the validation asks).
+      created_with:
+        range: Action
+        description: The action that creates it; while exists is false, that action is pending.
+      readable_by:
+        range: Account
+        multivalued: true
+      exists:
+        range: boolean
+
+  InstalledCopy:
+    is_a: Resource
+    description: >-
+      A frozen copy: a file of a repository (which the agent can edit) installed by a human in a
+      root-owned place; only the copy runs.
+    attributes:
+      source:
+        required: true
+        description: Relative to the workspace.
+      target:
+        required: true
+      installed_by:
+        range: Action
+        required: true
+      verbatim:
+        range: boolean
+        description: false when the installation transforms the file (then no comparison).
+
+  Gate:
+    description: >-
+      The shell commands that perform an action (a value object, written inside its action). The
+      agent's pre-command hook asks the model before running a command that matches.
+    attributes:
+      pattern:
+        required: true
+        description: A regular expression searched in the command; a named group "target" names the entry.
+      target_by:
+        description: The attribute of the entries the "target" group is compared with ("id" by default).
+
+  Action:
+    is_a: Thing
+    description: A governed verb, with who runs it, its preconditions and its effects.
+    attributes:
+      executor:
+        range: ActorKind
+        required: true
+      privilege:
+        range: Privilege
+        required: true
+      via:
+        range: Channel
+        description: Where the executor acts.
+      applies_to:
+        description: The class it targets ("App"), or one entry ("App:notes").
+      preconditions:
+        range: Rule
+        multivalued: true
+        description: Rules that must hold before (a warning blocks too).
+      effects:
+        multivalued: true
+      then_requires:
+        range: Action
+        multivalued: true
+        description: Actions it makes necessary next.
+      triggered_by:
+        range: Rule
+        multivalued: true
+        description: Rules whose failure calls for this action.
+      command:
+        description: The exact text to run; {id} and {any.attribute.path} are filled from the target.
+      gates:
+        range: Gate
+        multivalued: true
+        inlined_as_list: true
+      approval:
+        range: Approval
+
+  Rule:
+    is_a: Thing
+    description: A constraint, where it is written, and how it holds.
+    attributes:
+      code:
+        pattern: "^R[0-9]{2}$"
+        description: A short number to talk about it ("rule R12").
+      statement:
+        required: true
+      enforcement:
+        range: Enforcement
+        required: true
+      level:
+        range: CheckLevel
+        description: catalog = the catalog alone; live = the catalog against the real system.
+      severity:
+        range: Severity
+      applies_to:
+        description: '"Class" or "Class:id".'
+      constrains:
+        description: For enforcement schema, the attribute that carries it ("Endpoint.bind").
+      checked_by:
+        description: For a rule checked outside validate.py, the file that checks it.
+
+  Guide:
+    is_a: Thing
+    description: >-
+      An instruction file an agent reads (CLAUDE.md, AGENTS.md, a skill, memory). It cites rules by
+      their code; its parts produced from the catalog sit between markers.
+    attributes:
+      path:
+        required: true
+        description: Where the agent reads it (relative to the workspace, or ~/…).
+      source:
+        description: The versioned original, when the file read is a copy or a link.
+      kind:
+        range: GuideKind
+        required: true
+      loaded:
+        range: Loading
+        required: true
+      about:
+        range: Project
+      views:
+        multivalued: true
+        description: The views "domain sync" writes into it, between <!-- domain:view --> and <!-- /domain:view -->.
+
+  EnumCopy:
+    is_a: Thing
+    description: >-
+      A list in the code that repeats an enum of the ontology: the code needs it to run, the model
+      checks that it has not drifted.
+    attributes:
+      enum:
+        required: true
+        description: The name of the enum it repeats ("AppIcon").
+      file:
+        required: true
+        description: Relative to the workspace.
+      symbol:
+        required: true
+        description: >-
+          The list's name in that file ("ICONS"): its values, or its keys for a dict (Python) or an
+          object (TypeScript).
+
+  Exemption:
+    is_a: Thing
+    description: An accepted exception to a rule, with its reason.
+    attributes:
+      rule:
+        range: Rule
+        required: true
+      subject:
+        required: true
+        description: What the rule reports ("App:x", "folder/file").
+      reason:
+        required: true
+      since:
+        range: date
+
+enums:
+  ActorKind:
+    permissible_values:
+      human: {description: "A person."}
+      agent: {description: "An AI agent."}
+      system: {description: "A program that acts on its own, or on a button."}
+  AccountSystem:
+    permissible_values:
+      unix: {}
+      github: {}
+      vpn: {}
+      cloud: {}
+  Privilege:
+    permissible_values:
+      user: {description: "Ordinary rights."}
+      sudo_allowed: {description: "Only the sudo commands allowed to it."}
+      root: {description: "Everything."}
+  Sensitivity:
+    permissible_values:
+      public: {}
+      internal: {description: "No personal data (stats, settings)."}
+      personal: {description: "Names, schedules, tasks; allowed in an app the agent runs."}
+      private: {description: "Money, health, bank, documents, passwords; never readable by the agent."}
+  SecretKind:
+    permissible_values:
+      password: {}
+      passkey: {}
+      one_time_code: {}
+      device_token: {}
+      api_token: {}
+      ssh_key: {}
+      share_link: {}
+  SecretForm:
+    permissible_values:
+      value: {description: "The secret itself."}
+      hash: {description: "Only a verifier."}
+      public_key: {description: "Only a verifier."}
+  Channel:
+    permissible_values:
+      server_terminal: {description: "A root shell on the server."}
+      phone: {}
+      pc: {}
+      dashboard: {description: "A button of a dashboard."}
+      agent_session: {}
+  ProjectStatus:
+    permissible_values:
+      planned: {description: "Declared: the entry exists, the repository and the service not yet."}
+      active: {}
+      template: {}
+      legacy: {}
+      retired: {}
+  Visibility:
+    permissible_values:
+      private: {}
+      public: {}
+  Approval:
+    permissible_values:
+      none: {description: "A standing permission."}
+      ask_user: {description: "The agent proposes and waits for a go."}
+  Enforcement:
+    permissible_values:
+      written: {description: "📝 only written"}
+      schema: {description: "📐 checked by the schema (the shape of a field)"}
+      checked: {description: "⚙️ checked by code"}
+      locked: {description: "🔒 enforced by the system"}
+  GuideKind:
+    permissible_values:
+      agent_guide: {description: "A CLAUDE.md or AGENTS.md."}
+      skill: {description: "A skill, loaded when its description matches the task."}
+      design_guide: {description: "How the apps look and behave."}
+      memory: {description: "The agent's memory index."}
+  Loading:
+    permissible_values:
+      always: {description: "Read at the start of every session."}
+      on_demand: {description: "Read when another guide points to it."}
+      on_trigger: {description: "Loaded when the task matches (skills)."}
+  Severity:
+    permissible_values:
+      error: {}
+      warning: {}
+  CheckLevel:
+    permissible_values:
+      catalog: {}
+      live: {}

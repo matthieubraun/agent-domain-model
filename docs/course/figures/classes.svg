@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 456" width="360" height="456" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-label="The ontology&#x27;s classes (drawn from schema.yaml)">
+<title>The ontology&#x27;s classes (drawn from schema.yaml)</title>
+<style>
+.bg{fill:#f7f5f0}.ink{fill:#24211c}.mute{fill:#6b655a}.line{stroke:#8f887a;fill:none}
+.card{fill:#fff;stroke:#ddd7ca}.grid{stroke:#e4dfd4}
+.f-model{fill:#d6efe9}.s-model{stroke:#2a8c7a}.t-model{fill:#1d6b5d}
+.f-read{fill:#dfe8f8}.s-read{stroke:#3d68b8}.t-read{fill:#2c55a0}
+.f-human{fill:#f9e9cd}.s-human{stroke:#c07a10}.t-human{fill:#8e5600}
+.f-bad{fill:#f8dddd}.s-bad{stroke:#c04848}.t-bad{fill:#a33030}
+.f-prose{fill:#ebe8e1}.s-prose{stroke:#9b9486}.t-prose{fill:#5a5449}
+.f-dark{fill:#2f2a23}.t-onDark{fill:#f7f2e8}
+@media (prefers-color-scheme: dark){
+.bg{fill:#221f1a}.ink{fill:#f1ede4}.mute{fill:#b3ab9c}.line{stroke:#8f887a}
+.card{fill:#2d2922;stroke:#463f35}.grid{stroke:#3a342c}
+.f-model{fill:#1d3a34}.t-model{fill:#8fd8c6}.f-read{fill:#22304b}.t-read{fill:#a7c2f2}
+.f-human{fill:#46361a}.t-human{fill:#f2c47e}.f-bad{fill:#472424}.t-bad{fill:#f2a3a3}
+.f-prose{fill:#36312a}.t-prose{fill:#cfc7b8}.f-dark{fill:#f1ede4}.t-onDark{fill:#24211c}
+}
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mute"/></marker></defs>
+<rect width="360" height="456" rx="14" class="bg"/>
+<text x="18" y="28" font-size="13" font-weight="700" class="ink" text-anchor="start">The classes, from schema.yaml</text>
+<rect x="18" y="38" width="12" height="10" rx="2" class="f-model s-model"/>
+<text x="34" y="47" font-size="11" font-weight="400" class="mute" text-anchor="start">core module</text>
+<rect x="130" y="38" width="12" height="10" rx="2" class="f-read s-read"/>
+<text x="146" y="47" font-size="11" font-weight="400" class="mute" text-anchor="start">apps module</text>
+<rect x="22" y="66" width="147" height="20" rx="6" class="f-model s-model" stroke-width="1"/>
+<text x="29" y="80" font-size="12" font-weight="600" class="t-model" text-anchor="start">Thing (abstract)</text>
+<path d="M30 86 V98 H48" class="line" stroke-width="1"/>
+<rect x="48" y="88" width="57" height="20" rx="6" class="f-model s-model" stroke-width="1"/>
+<text x="55" y="102" font-size="12" font-weight="600" class="t-model" text-anchor="start">Actor</text>
+<path d="M30 86 V120 H48" class="line" stroke-width="1"/>
+<rect x="48" y="110" width="73" height="20" rx="6" class="f-model s-model" stroke-width="1"/>
+<text x="55" y="124" font-size="12" font-weight="600" class="t-model" text-anchor="start">Account</text>
+<path d="M30 86 V142 H48" class="line" stroke-width="1"/>
+<rect x="48" y="132" width="49" height="20" rx="6" class="f-model s-model" stroke-width="1"/>
+<text x="55" y="146" font-size="12" font-weight="600" class="t-model" text-anchor="start">Host</text>
+<path d="M30 86 V164 H48" class="line" stroke-width="1"/>
+<rect x="48" y="154" width="73" height="20" rx="6" class="f-model s-model" stroke-width="1"/>
+<text x="55" y="168" font-size="12" font-weight="600" class="t-model" text-anchor="start">Project</text>
+<path d="M56 174 V186 H74" class="line" stroke-width="1"/>
+<rect x="74" y="176" width="41" height="20" rx="6" class="f-read s-read" stroke-width="1"/>
+<text x="81" y="190" font-size="12" font-weight="600" class="t-read" text-anchor="start">App</text>
+<path d="M30 86 V208 H48" class="line" stroke-width="1"/>
+<rect x="48" y="198" width="172" height="20" rx="6" class="f-model s-model" stroke-width="1"/>
+<text x="55" y="212" font-size="12" font-weight="600" class="t-model" text-anchor="start">Resource (abstract)</text>
+<path d="M56 218 V230 H74" class="line" stroke-width="1"/>
+<rect x="74" y="220" width="90" height="20" rx="6" class="f-model s-model" stroke-width="1"/>
+<text x="81" y="234" font-size="12" font-weight="600" class="t-model" text-anchor="start">DataStore</text>
+<path d="M56 218 V252 H74" class="line" stroke-width="1"/>
+<rect x="74" y="242" width="65" height="20" rx="6" class="f-model s-model" stroke-width="1"/>
+<text x="81" y="256" font-size="12" font-weight="600" class="t-model" text-anchor="start">Secret</text>
+<path d="M56 218 V274 H74" class="line" stroke-width="1"/>
+<rect x="74" y="264" width="123" height="20" rx="6" class="f-model s-model" stroke-width="1"/>
+<text x="81" y="278" font-size="12" font-weight="600" class="t-model" text-anchor="start">InstalledCopy</text>
+<path d="M30 86 V296 H48" class="line" stroke-width="1"/>
+<rect x="48" y="286" width="65" height="20" rx="6" class="f-model s-model" stroke-width="1"/>
+<text x="55" y="300" font-size="12" font-weight="600" class="t-model" text-anchor="start">Action</text>
+<path d="M30 86 V318 H48" class="line" stroke-width="1"/>
+<rect x="48" y="308" width="49" height="20" rx="6" class="f-model s-model" stroke-width="1"/>
+<text x="55" y="322" font-size="12" font-weight="600" class="t-model" text-anchor="start">Rule</text>
+<path d="M30 86 V340 H48" class="line" stroke-width="1"/>
+<rect x="48" y="330" width="57" height="20" rx="6" class="f-model s-model" stroke-width="1"/>
+<text x="55" y="344" font-size="12" font-weight="600" class="t-model" text-anchor="start">Guide</text>
+<path d="M30 86 V362 H48" class="line" stroke-width="1"/>
+<rect x="48" y="352" width="82" height="20" rx="6" class="f-model s-model" stroke-width="1"/>
+<text x="55" y="366" font-size="12" font-weight="600" class="t-model" text-anchor="start">EnumCopy</text>
+<path d="M30 86 V384 H48" class="line" stroke-width="1"/>
+<rect x="48" y="374" width="90" height="20" rx="6" class="f-model s-model" stroke-width="1"/>
+<text x="55" y="388" font-size="12" font-weight="600" class="t-model" text-anchor="start">Exemption</text>
+<text x="18" y="414" font-size="11" font-weight="600" class="mute" text-anchor="start">Parts written inside an entry:</text>
+<text x="18" y="430" font-size="11" font-weight="400" class="mute" text-anchor="start">Repository · Gate · Service · Endpoint</text>
+</svg>

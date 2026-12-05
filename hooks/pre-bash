@@ -1,0 +1,7 @@
+#!/bin/sh
+# PreToolUse(Bash): a command that performs a gated action (an Action's `gates`) runs only if the
+# domain model allows it. Any other command passes at once: only the gates' patterns are read.
+here="$(dirname "$(readlink -f "$0")")/.."
+input=$(cat)
+printf '%s' "$input" | "$here/.venv/bin/python" "$here/domain/quick_gate.py" || exit 0
+printf '%s' "$input" | exec "$here/bin/domain" hook pre
